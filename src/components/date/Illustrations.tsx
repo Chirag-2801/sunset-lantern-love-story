@@ -1,40 +1,43 @@
 import type { CSSProperties } from "react";
 
 export function Bouquet({ className = "" }: { className?: string }) {
-  const flower = (cx: number, cy: number, c: string, r = 14) => (
+  const sunflower = (cx: number, cy: number, r = 18) => (
     <g key={`${cx}-${cy}`}>
-      {[0, 72, 144, 216, 288].map((a) => (
-        <ellipse key={a} cx={cx} cy={cy - r * 0.55} rx={r * 0.48} ry={r * 0.62} fill={c} transform={`rotate(${a} ${cx} ${cy})`} opacity=".95" />
+      {Array.from({ length: 14 }, (_, i) => (
+        <ellipse key={i} cx={cx} cy={cy - r * 0.72} rx={r * 0.24} ry={r * 0.62} fill="var(--sunflower)" transform={`rotate(${i * 360 / 14} ${cx} ${cy})`} />
       ))}
-      <circle cx={cx} cy={cy} r={r * 0.3} fill="var(--apricot)" />
+      <circle cx={cx} cy={cy} r={r * 0.48} fill="var(--flower-center)" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <circle key={i} cx={cx + Math.cos(i * Math.PI / 4) * r * 0.28} cy={cy + Math.sin(i * Math.PI / 4) * r * 0.28} r="1" fill="var(--apricot)" />
+      ))}
     </g>
   );
-  const tulip = (x: number, y: number, c: string) => (
+  const tulip = (x: number, y: number) => (
     <g key={`t${x}`}>
-      <path d={`M${x - 9} ${y} q0 -20 9 -24 q9 4 9 24 q-9 7 -18 0z`} fill={c} />
-      <path d={`M${x} ${y - 24} l-4 10 l4 -3 l4 3z`} fill="var(--cream)" opacity=".35" />
+      <path d={`M${x - 11} ${y - 23} Q${x - 12} ${y + 4} ${x} ${y + 5} Q${x + 12} ${y + 4} ${x + 11} ${y - 23} L${x + 4} ${y - 17} L${x} ${y - 27} L${x - 4} ${y - 17}Z`} fill="var(--tulip)" />
+      <path d={`M${x} ${y + 4} Q${x - 6} ${y - 5} ${x - 4} ${y - 17} M${x} ${y + 4} Q${x + 6} ${y - 5} ${x + 4} ${y - 17}`} fill="none" stroke="var(--tulip-shade)" strokeWidth="1.2" />
     </g>
   );
   return (
-    <svg viewBox="0 0 200 240" className={className} role="img" aria-label="A hand-tied bouquet of pink and peach flowers">
-      <g stroke="oklch(0.55 0.07 150)" strokeWidth="2.5" fill="none" strokeLinecap="round">
+    <svg viewBox="0 0 200 240" className={className} role="img" aria-label="A hand-tied bouquet of white tulips and golden sunflowers">
+      <g stroke="var(--leaf)" strokeWidth="2.5" fill="none" strokeLinecap="round">
         {[60, 78, 92, 100, 108, 122, 140].map((x, i) => (
           <path key={i} d={`M${x} ${80 + (i % 3) * 8} Q${100 + (x - 100) * 0.3} 150 100 210`} />
         ))}
       </g>
-      <g fill="oklch(0.62 0.07 150)">
+      <g fill="var(--leaf-light)">
         <ellipse cx="62" cy="112" rx="18" ry="7" transform="rotate(-35 62 112)" />
         <ellipse cx="140" cy="110" rx="18" ry="7" transform="rotate(35 140 110)" />
         <ellipse cx="80" cy="130" rx="14" ry="5" transform="rotate(-50 80 130)" />
         <ellipse cx="122" cy="132" rx="14" ry="5" transform="rotate(50 122 132)" />
       </g>
-      {tulip(70, 82, "var(--coral)")}
-      {tulip(132, 80, "var(--rose)")}
-      {flower(100, 70, "var(--rose)", 18)}
-      {flower(76, 96, "var(--peach)")}
-      {flower(124, 96, "var(--lavender)")}
-      {flower(88, 58, "var(--cream)", 11)}
-      {flower(114, 54, "var(--peach)", 12)}
+      {tulip(66, 79)}
+      {tulip(132, 77)}
+      {tulip(91, 54)}
+      {tulip(115, 56)}
+      {sunflower(98, 88, 22)}
+      {sunflower(68, 104, 15)}
+      {sunflower(133, 104, 16)}
       {[...Array(9)].map((_, i) => (
         <circle key={i} cx={58 + i * 10.5} cy={48 + Math.abs(4 - i) * 6} r="2.4" fill="var(--cream)" />
       ))}
@@ -47,27 +50,24 @@ export function Bouquet({ className = "" }: { className?: string }) {
   );
 }
 
-export function Restaurant({ className = "" }: { className?: string }) {
+export function Beach({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 200 140" className={className} role="img" aria-label="A small restaurant glowing warmly in the distance">
-      <defs>
-        <radialGradient id="rglow" cx=".5" cy=".6" r=".6">
-          <stop offset="0" stopColor="var(--glow)" stopOpacity=".9" />
-          <stop offset="1" stopColor="var(--glow)" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <ellipse cx="100" cy="95" rx="100" ry="50" fill="url(#rglow)" className="anim-glow" />
-      <rect x="45" y="55" width="110" height="70" rx="4" fill="var(--plum)" />
-      <path d="M38 58 L100 22 L162 58Z" fill="oklch(0.4 0.06 330)" />
-      <path d="M50 66 h100 v8 h-100z" fill="var(--coral)" />
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-        <path key={i} d={`M${50 + i * 14.3} 74 q7 8 14.3 0`} fill={i % 2 ? "var(--cream)" : "var(--coral)"} />
-      ))}
-      <rect x="58" y="86" width="26" height="22" rx="10" fill="var(--glow)" />
-      <rect x="116" y="86" width="26" height="22" rx="10" fill="var(--glow)" />
-      <rect x="89" y="88" width="22" height="37" rx="11" fill="var(--apricot)" />
-      <circle cx="106" cy="108" r="1.5" fill="var(--plum)" />
-      <text x="100" y="50" textAnchor="middle" fontFamily="var(--font-script)" fontSize="11" fill="var(--glow)">for two</text>
+    <svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" className={className} role="img" aria-label="Pebble Beach at sunset, with gentle turquoise waves and a pebble-covered shore">
+      <path d="M0 75 Q250 65 500 75 T1000 75 V420 H0Z" fill="var(--ocean)" />
+      <path d="M0 115 Q250 100 500 115 T1000 115 V210 H0Z" fill="var(--ocean-deep)" opacity=".35" />
+      <path d="M440 80 L560 80 L650 230 L350 230Z" fill="var(--glow)" opacity=".25" />
+      <g stroke="var(--cream)" strokeWidth="3" fill="none" opacity=".65">
+        <path d="M40 110 Q110 102 180 110 M270 125 Q370 115 470 125 M640 105 Q760 95 880 105" />
+        <path d="M70 160 Q170 150 270 160 M500 165 Q620 150 740 165 M800 145 Q880 135 970 145" />
+      </g>
+      <path d="M0 240 Q230 180 490 233 T1000 215 V420 H0Z" fill="var(--beach-sand)" />
+      <path d="M0 240 Q230 180 490 233 T1000 215" stroke="var(--cream)" strokeWidth="12" fill="none" opacity=".8" />
+      {Array.from({ length: 65 }, (_, i) => {
+        const x = (i * 137 + 21) % 1000;
+        const y = 275 + (i * 53 % 140);
+        return <ellipse key={i} cx={x} cy={y} rx={5 + i % 8} ry={3 + i % 5} fill={i % 3 === 0 ? "var(--pebble)" : i % 3 === 1 ? "var(--pebble-light)" : "var(--cream)"} transform={`rotate(${i * 23 % 90} ${x} ${y})`} />;
+      })}
+      <path d="M770 280 q10 -10 20 0 q10 -10 20 0 M175 300 q10 -10 20 0 q10 -10 20 0" stroke="var(--plum)" strokeWidth="2" fill="none" opacity=".4" />
     </svg>
   );
 }
@@ -98,7 +98,7 @@ export function Candle({ className = "" }: { className?: string }) {
 export function Vase({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 60" className={`anim-sway ${className}`} aria-hidden>
-      <path d="M20 34 Q16 20 10 10 M20 34 Q22 18 22 6 M20 34 Q26 20 32 12" stroke="oklch(0.55 0.07 150)" strokeWidth="1.6" fill="none" />
+      <path d="M20 34 Q16 20 10 10 M20 34 Q22 18 22 6 M20 34 Q26 20 32 12" stroke="var(--leaf)" strokeWidth="1.6" fill="none" />
       <circle cx="10" cy="10" r="5" fill="var(--rose)" />
       <circle cx="22" cy="6" r="5" fill="var(--peach)" />
       <circle cx="32" cy="12" r="4.5" fill="var(--lavender)" />

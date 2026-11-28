@@ -33,3 +33,4 @@ use the editor.
 - Personal content (her name, letter text, sign-off) lives only in src/content.ts — so the owner can edit it in one place.
 - The date story is one page (src/routes/index.tsx) with scenes held in component state, not separate routes — it is a linear surprise, not navigable pages.
 - Ambient decorations (stars, petals) use deterministic seeded positions — Math.random at render breaks SSR hydration.
+- Shared story illustrations live in the date illustration module so recurring scenery and flowers stay consistent between scenes.

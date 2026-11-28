@@ -72,6 +72,8 @@
   --color-plum: var(--plum);
   --color-night: var(--night);
   --color-glow: var(--glow);
+  --color-tulip: var(--tulip);
+  --color-sunflower: var(--sunflower);
   --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
   --font-script: "Dancing Script", cursive;
@@ -97,6 +99,17 @@
   --plum: oklch(0.47 0.06 330);
   --night: oklch(0.33 0.07 285);
   --glow: oklch(0.93 0.09 75);
+  --tulip: oklch(0.99 0.005 95);
+  --tulip-shade: oklch(0.9 0.025 115);
+  --sunflower: oklch(0.88 0.17 90);
+  --flower-center: oklch(0.4 0.06 65);
+  --leaf: oklch(0.55 0.07 150);
+  --leaf-light: oklch(0.62 0.07 150);
+  --ocean: oklch(0.65 0.09 190);
+  --ocean-deep: oklch(0.48 0.08 200);
+  --beach-sand: oklch(0.85 0.035 85);
+  --pebble: oklch(0.61 0.025 280);
+  --pebble-light: oklch(0.74 0.025 80);
   --sky-sunset: linear-gradient(180deg, var(--periwinkle) 0%, var(--lavender) 28%, var(--rose) 52%, var(--peach) 70%, var(--apricot) 86%, var(--glow) 100%);
   --sky-dusk: linear-gradient(180deg, var(--night) 0%, var(--periwinkle) 35%, var(--lavender) 58%, var(--rose) 78%, var(--peach) 100%);
   --sky-night: linear-gradient(180deg, oklch(0.24 0.06 285) 0%, var(--night) 35%, var(--periwinkle) 70%, var(--rose) 92%, var(--peach) 100%);

@@ -2,19 +2,21 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Heart, RotateCcw } from "lucide-react";
 import { LETTER_PARAGRAPHS, SALUTATION, SIGN_OFF } from "@/content";
 import { Clouds, Grain, Petals, Sparkles, Stars } from "./Ambient";
-import { Bouquet, Candle, Lantern, Restaurant, Vase } from "./Illustrations";
+import { Beach, Bouquet } from "./Illustrations";
+import { Button } from "@/components/ui/button";
 
 const TOTAL = 5;
 
-function PrimaryButton({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+function PrimaryButton({ children, onClick, disabled = false }: { children: ReactNode; onClick: () => void; disabled?: boolean }) {
   return (
-    <button
+    <Button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-plum px-7 py-3 font-semibold text-cream shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-plum/90 hover:shadow-[var(--shadow-glow)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream active:scale-[.97]"
     >
       {children}
-    </button>
+    </Button>
   );
 }
 
@@ -80,7 +82,7 @@ function Flowers({ next }: { next: () => void }) {
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-[22%] rounded-t-[50%] bg-[oklch(0.6_0.06_160)] opacity-70" />
           <div aria-hidden className="absolute -inset-x-10 bottom-0 h-[14%] rounded-t-[60%] bg-[oklch(0.52_0.06_165)] opacity-80" />
           <div aria-hidden className="absolute bottom-[10%] left-[6%] flex gap-3 sm:left-[12%]">
-            {["var(--rose)", "var(--cream)", "var(--peach)", "var(--lavender)"].map((c, i) => (
+            {["var(--tulip)", "var(--sunflower)", "var(--tulip)", "var(--sunflower)"].map((c, i) => (
               <span key={i} className="anim-sway block h-3 w-3 rounded-full" style={{ background: c, animationDelay: `${i * 0.4}s` }} />
             ))}
           </div>
@@ -92,7 +94,7 @@ function Flowers({ next }: { next: () => void }) {
         <div aria-hidden className="absolute inset-6 rounded-full bg-glow/60 blur-3xl" />
         <Bouquet className="anim-sway relative h-56 w-auto drop-shadow-xl sm:h-64" />
       </div>
-      <SceneText title="First things first… these flowers are for you 🌷" delay={0.3}>
+      <SceneText title="First things first… these flowers are for you 🌷🌻🤍" delay={0.3}>
         I wish I could give you a thousand, but these are a little reminder that you deserve to feel special.
       </SceneText>
       <div className="anim-rise" style={{ animationDelay: ".6s" }}>
@@ -110,22 +112,15 @@ function Walk({ next }: { next: () => void }) {
         <>
           <Stars count={45} seed={21} maxTop={45} />
           <Clouds seed={14} count={3} />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[38%]" style={{ background: "linear-gradient(180deg, oklch(0.55 0.06 320 / .0), oklch(0.45 0.06 320 / .7))" }} />
-          {/* path */}
-          <div aria-hidden className="absolute bottom-0 left-1/2 h-[34%] w-[140%] -translate-x-1/2 bg-apricot/50" style={{ clipPath: "polygon(47% 0, 53% 0, 75% 100%, 25% 100%)" }} />
-          <Restaurant className="absolute bottom-[30%] left-1/2 w-32 -translate-x-1/2 sm:w-40" />
-          <Lantern className="absolute bottom-[4%] left-[6%] h-36 sm:left-[18%]" />
-          <Lantern className="absolute bottom-[4%] right-[6%] h-36 sm:right-[18%]" />
-          <Lantern className="absolute bottom-[20%] left-[26%] h-20 opacity-90 sm:left-[34%]" />
-          <Lantern className="absolute bottom-[20%] right-[26%] h-20 opacity-90 sm:right-[34%]" />
+          <Beach className="absolute inset-x-0 bottom-0 h-[42%] w-full" />
           <Sparkles count={10} seed={4} />
         </>
       }
     >
       <div className="flex w-full flex-1 flex-col items-center justify-start gap-6 pt-4">
-        <SceneText title="A little walk, a little sunset, and my favourite person beside me." />
+        <SceneText title="Just like our first date, let’s go to Pebble Beach." />
         <div className="anim-rise" style={{ animationDelay: ".4s" }}>
-          <PrimaryButton onClick={next}>Let’s go inside ♡</PrimaryButton>
+          <PrimaryButton onClick={next}>Let’s sit by the sea ♡</PrimaryButton>
         </div>
       </div>
       <div className="h-[30vh]" aria-hidden />
@@ -133,7 +128,7 @@ function Walk({ next }: { next: () => void }) {
   );
 }
 
-function RestaurantScene({ next }: { next: () => void }) {
+function BeachLetterScene({ next }: { next: () => void }) {
   const [state, setState] = useState<"closed" | "opening" | "open">("closed");
   const letterRef = useRef<HTMLDivElement>(null);
   const openBtnRef = useRef<HTMLButtonElement>(null);
@@ -156,30 +151,20 @@ function RestaurantScene({ next }: { next: () => void }) {
 
   return (
     <Shell
-      bg="var(--room)"
+      bg="var(--sky-dusk)"
       decor={
         <>
-          {/* window with sunset */}
-          <div aria-hidden className="absolute top-[6%] left-1/2 h-[30%] w-[78%] max-w-md -translate-x-1/2 overflow-hidden rounded-t-full border-[6px] border-[oklch(0.3_0.05_320)]" style={{ background: "var(--sky-sunset)" }}>
-            <Stars count={12} seed={33} maxTop={40} />
-            <div className="absolute bottom-[-20%] left-1/2 h-24 w-24 -translate-x-1/2 rounded-full bg-glow blur-sm" />
-            <div className="absolute inset-y-0 left-1/2 w-1.5 -translate-x-1/2 bg-[oklch(0.3_0.05_320)]" />
-          </div>
-          {/* warm ambient light */}
-          <div aria-hidden className="absolute bottom-[18%] left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-glow/25 blur-3xl" />
-          {/* table */}
-          <div aria-hidden className="absolute inset-x-[-10%] bottom-0 h-[24%] rounded-t-[50%] bg-cream/90 shadow-[0_-10px_40px_-10px_var(--glow)]" />
-          <div aria-hidden className="absolute bottom-[16%] left-[8%] sm:left-[22%]"><Candle /></div>
-          <div aria-hidden className="absolute bottom-[16%] right-[8%] sm:right-[22%]"><Candle /></div>
-          <Vase className="absolute bottom-[17%] left-1/2 h-16 -translate-x-1/2" />
+          <Stars count={32} seed={33} maxTop={45} />
+          <Clouds seed={14} count={3} />
+          <Beach className="absolute inset-x-0 bottom-0 h-[40%] w-full" />
         </>
       }
     >
-      <div className="flex w-full flex-col items-center gap-5 pt-[22vh]">
+      <div className="flex w-full flex-col items-center gap-5">
         {state !== "open" && (
           <>
             <SceneText title="I saved something for you…" />
-            <button
+            <Button
               ref={openBtnRef}
               type="button"
               onClick={open}
@@ -196,8 +181,8 @@ function RestaurantScene({ next }: { next: () => void }) {
               <span className={`absolute top-[46%] left-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-plum text-cream shadow transition-opacity duration-300 ${state === "opening" ? "opacity-0" : ""}`}>
                 <Heart className="h-4 w-4 fill-current" />
               </span>
-            </button>
-            <PrimaryButton onClick={open}>{state === "opening" ? "Opening…" : "Open your letter"}</PrimaryButton>
+            </Button>
+            <PrimaryButton onClick={open} disabled={state === "opening"}>{state === "opening" ? "Opening…" : "Open your letter"}</PrimaryButton>
           </>
         )}
 
@@ -220,13 +205,13 @@ function RestaurantScene({ next }: { next: () => void }) {
               <p className="mt-6 text-right font-script text-2xl">{SIGN_OFF}</p>
             </article>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <button
+              <Button
                 type="button"
                 onClick={close}
                 className="glass min-h-12 rounded-full px-6 py-3 font-semibold text-plum transition hover:bg-cream focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream"
               >
                 Close letter
-              </button>
+              </Button>
               <PrimaryButton onClick={next}>One last thing →</PrimaryButton>
             </div>
           </>
@@ -300,7 +285,7 @@ export function SunsetDate() {
         {scene === 0 && <Welcome next={next} />}
         {scene === 1 && <Flowers next={next} />}
         {scene === 2 && <Walk next={next} />}
-        {scene === 3 && <RestaurantScene next={next} />}
+        {scene === 3 && <BeachLetterScene next={next} />}
         {scene === 4 && <Ending replay={() => go(0)} />}
       </div>
     </main>
