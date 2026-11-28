@@ -6,6 +6,8 @@ export const HER_NAME = "";
 /** Your sign-off at the bottom of the letter. */
 export const SIGN_OFF = "Forever yours ♡";
 
+export const SMOKE_SCENE_TITLE = "Let’s smoke Marlboro Red to end our date.";
+
 /**
  * THE LETTER — edit the personal message here.
  * Each string in the array becomes its own paragraph.

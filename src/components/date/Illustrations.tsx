@@ -72,6 +72,35 @@ export function Beach({ className = "" }: { className?: string }) {
   );
 }
 
+export function Cigarettes({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 360 300" className={className} role="img" aria-label="A Marlboro Red pack and two cigarettes with glowing tips and gently drifting smoke">
+      <g className="cigarette-smoke" fill="none" stroke="var(--cream)" strokeWidth="3" strokeLinecap="round">
+        <path className="smoke-wisp" d="M262 192 C242 170 285 152 266 130 S240 94 267 65" />
+        <path className="smoke-wisp smoke-wisp-delayed" d="M293 226 C316 198 271 174 295 145 S315 104 291 78" />
+        <path className="smoke-wisp smoke-wisp-soft" d="M260 187 C279 163 248 146 260 118 S290 87 273 40" />
+      </g>
+      <g transform="rotate(-8 120 185)">
+        <rect x="57" y="109" width="123" height="159" rx="4" fill="var(--tulip)" />
+        <path d="M57 109 H180 V168 L118.5 136 L57 168Z" fill="var(--cigarette-red)" />
+        <path d="M57 128 H180" stroke="var(--cream)" strokeWidth="1" opacity=".5" />
+        <text x="118.5" y="194" textAnchor="middle" fill="var(--flower-center)" fontFamily="Georgia, serif" fontSize="23" fontWeight="bold">Marlboro</text>
+        <text x="118.5" y="216" textAnchor="middle" fill="var(--cigarette-red)" fontFamily="var(--font-sans)" fontSize="11" letterSpacing="0">RED</text>
+        <path d="M70 246 H167" stroke="var(--pebble-light)" strokeWidth="1" />
+      </g>
+      {[0, 1].map((i) => (
+        <g key={i} transform={`translate(${i * 30} ${i * 33}) rotate(-22 225 219)`}>
+          <rect x="183" y="195" width="94" height="12" rx="2" fill="var(--tulip)" />
+          <rect x="183" y="195" width="28" height="12" rx="2" fill="var(--apricot)" />
+          <path d="M190 195 V207 M198 195 V207 M205 195 V207" stroke="var(--peach)" strokeWidth="1" />
+          <rect x="271" y="195" width="6" height="12" rx="2" fill="var(--pebble)" />
+          <path className="cigarette-ember" d="M277 197 V205" stroke="var(--cigarette-ember)" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function Lantern({ className = "", style }: { className?: string; style?: CSSProperties }) {
   return (
     <svg viewBox="0 0 30 90" className={className} style={style} aria-hidden>
