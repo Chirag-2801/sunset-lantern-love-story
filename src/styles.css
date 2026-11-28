@@ -62,6 +62,19 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-peach: var(--peach);
+  --color-apricot: var(--apricot);
+  --color-coral: var(--coral);
+  --color-rose: var(--rose);
+  --color-lavender: var(--lavender);
+  --color-periwinkle: var(--periwinkle);
+  --color-cream: var(--cream);
+  --color-plum: var(--plum);
+  --color-night: var(--night);
+  --color-glow: var(--glow);
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -74,18 +87,34 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --peach: oklch(0.83 0.07 35);
+  --apricot: oklch(0.86 0.07 60);
+  --coral: oklch(0.73 0.11 25);
+  --rose: oklch(0.79 0.08 360);
+  --lavender: oklch(0.75 0.08 300);
+  --periwinkle: oklch(0.67 0.09 275);
+  --cream: oklch(0.97 0.02 70);
+  --plum: oklch(0.47 0.06 330);
+  --night: oklch(0.33 0.07 285);
+  --glow: oklch(0.93 0.09 75);
+  --sky-sunset: linear-gradient(180deg, var(--periwinkle) 0%, var(--lavender) 28%, var(--rose) 52%, var(--peach) 70%, var(--apricot) 86%, var(--glow) 100%);
+  --sky-dusk: linear-gradient(180deg, var(--night) 0%, var(--periwinkle) 35%, var(--lavender) 58%, var(--rose) 78%, var(--peach) 100%);
+  --sky-night: linear-gradient(180deg, oklch(0.24 0.06 285) 0%, var(--night) 35%, var(--periwinkle) 70%, var(--rose) 92%, var(--peach) 100%);
+  --room: linear-gradient(180deg, oklch(0.42 0.06 340) 0%, oklch(0.36 0.06 330) 60%, oklch(0.3 0.05 320) 100%);
+  --shadow-soft: 0 20px 50px -20px color-mix(in oklab, var(--plum) 55%, transparent);
+  --shadow-glow: 0 0 40px 6px color-mix(in oklab, var(--glow) 70%, transparent);
+  --background: oklch(0.97 0.02 70);
+  --foreground: oklch(0.36 0.06 330);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.47 0.06 330);
+  --primary-foreground: oklch(0.97 0.02 70);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.45 0.05 330);
   --accent: oklch(0.968 0.007 247.896);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
@@ -153,4 +182,57 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@layer base {
+  html, body { overflow-x: hidden; font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+}
+
+@utility font-display { font-family: var(--font-display); }
+@utility font-script { font-family: var(--font-script); }
+
+@utility glass {
+  background: color-mix(in oklab, var(--cream) 62%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid color-mix(in oklab, var(--cream) 80%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility grain {
+  &::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: scale(1.15) } }
+@keyframes drift { from { transform: translateX(-30vw) } to { transform: translateX(130vw) } }
+@keyframes float-up { 0% { transform: translateY(0) scale(.8); opacity: 0 } 15% { opacity: .9 } 100% { transform: translateY(-110vh) scale(1.1); opacity: 0 } }
+@keyframes petal-fall { 0% { transform: translate(0,-10vh) rotate(0); opacity: 0 } 10% { opacity: .95 } 100% { transform: translate(18vw,110vh) rotate(540deg); opacity: 0 } }
+@keyframes glow-pulse { 0%,100% { transform: scale(1); opacity: .9 } 50% { transform: scale(1.06); opacity: 1 } }
+@keyframes flicker { 0%,100% { transform: scaleY(1) rotate(-1deg); opacity: 1 } 25% { transform: scaleY(1.12) rotate(2deg); opacity: .9 } 50% { transform: scaleY(.92) rotate(-2deg) } 75% { transform: scaleY(1.06) rotate(1deg); opacity: .95 } }
+@keyframes scene-in { from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(6px) } to { opacity: 1; transform: none; filter: none } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+@keyframes sway { 0%,100% { transform: rotate(-2deg) } 50% { transform: rotate(2deg) } }
+@keyframes letter-up { from { transform: translateY(40px) scale(.9); opacity: 0 } to { transform: none; opacity: 1 } }
+
+.anim-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+.anim-drift { animation: drift linear infinite; }
+.anim-float-up { animation: float-up linear infinite; }
+.anim-petal { animation: petal-fall linear infinite; }
+.anim-glow { animation: glow-pulse 6s ease-in-out infinite; }
+.anim-flicker { animation: flicker 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.anim-scene { animation: scene-in .9s cubic-bezier(.2,.7,.2,1) both; }
+.anim-rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.anim-sway { animation: sway 5s ease-in-out infinite; transform-origin: 50% 100%; }
+.anim-letter { animation: letter-up .8s cubic-bezier(.2,.7,.2,1) both; }
+
+.envelope-flap { transform-origin: 50% 0; transition: transform .7s cubic-bezier(.4,0,.2,1); }
+.envelope-open .envelope-flap { transform: rotateX(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-twinkle, .anim-drift, .anim-float-up, .anim-petal, .anim-glow, .anim-flicker, .anim-sway { animation: none !important; }
+  .anim-petal, .anim-float-up { display: none; }
+  .anim-scene, .anim-rise, .anim-letter { animation-duration: .01s !important; }
+  .envelope-flap { transition: none; }
 }
